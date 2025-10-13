@@ -1,0 +1,115 @@
+﻿body, ul, li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.header {
+    width: 100%;
+    height: 650px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    background-image: url("https://demo037099.web30s.vn/datafiles/web30s/upload/images/7000-7100/30S-03-7099/original-detail.jpg");
+    background-size: 100% auto;
+    background-repeat: no-repeat
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+}
+
+.search-box input {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 3px;
+}
+
+/* Ô tìm kiếm */
+.search-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.search-input {
+    width: 200px;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    font-size: 14px;
+}
+
+    .search-input:focus {
+        border-color: #8b5e3c; /* màu nâu cà phê */
+    }
+
+.search-btn {
+    background-color: #8b5e3c; /* màu nâu cà phê */
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+    .search-btn:hover {
+        background-color: #6d472b;
+    }
+
+
+.logo {
+    width:100px;
+    height: auto;
+}
+
+
+.logo-text {
+    font-size: 22px;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.user-menu a {
+    color: #fff;
+    margin-left: 15px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+    .user-menu a:hover {
+        color: #d4a373;
+    }
+
+.main-nav {
+    background: #222;
+    text-align: center;
+}
+
+    .main-nav ul {
+        display: inline-flex;
+    }
+
+        .main-nav ul li {
+            margin: 0 15px;
+        }
+
+            .main-nav ul li a {
+                color: #fff;
+                text-decoration: none;
+                padding: 15px 0;
+                display: inline-block;
+            }
+
+                .main-nav ul li a.active,
+                .main-nav ul li a:hover {
+                    color: #d4a373;
+                    border-bottom: 2px solid #d4a373;
+                }

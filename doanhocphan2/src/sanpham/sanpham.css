@@ -1,0 +1,214 @@
+﻿/* --- Bố cục tổng thể trang sản phẩm --- */
+.product-page {
+    display: flex;
+    gap: 30px;
+    padding: 30px 60px;
+    background-color: #fafafa;
+}
+
+/* --- Khung lọc sản phẩm bên trái --- */
+.filter-section {
+    width: 25%;
+    background: #f7f3ec;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+    .filter-section h3 {
+        margin-top: 15px;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+/* --- Danh sách sản phẩm bên phải --- */
+.product-list {
+    width: 75%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    justify-items: center;
+}
+
+/* --- Thẻ sản phẩm --- */
+.product-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    background: #fff;
+    transition: 0.3s ease;
+    width: 240px; /* giới hạn độ rộng mỗi thẻ */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    /* --- Hình ảnh sản phẩm --- */
+    .product-card img {
+        width: 200px; /* nhỏ lại cho cân đối */
+        height: 200px; /* tạo khung vuông đồng đều */
+        object-fit: cover; /* đảm bảo ảnh không méo */
+        border-radius: 10px;
+        margin-bottom: 10px;
+        transition: transform 0.3s ease;
+    }
+
+        .product-card img:hover {
+            transform: scale(1.05);
+        }
+
+    /* --- Tên và giá sản phẩm --- */
+    .product-card h4 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        margin: 8px 0;
+    }
+
+    .product-card .price {
+        color: #c0392b;
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+/* --- Sản phẩm nổi bật (bên trái) --- */
+.hot-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+}
+
+    .hot-item img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .hot-item .price {
+        color: red;
+        font-weight: bold;
+        font-size: 14px;
+    }
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 0;
+}
+
+    .pagination button {
+        padding: 6px 12px;
+        border: none;
+        background-color: #2d2a6e;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .pagination button:hover {
+            background-color: #413b9d;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+.product-list {
+    width: 75%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    justify-items: center;
+    align-items: start; /* giúp các thẻ bắt đầu cùng hàng trên */
+}
+
+/* Giới hạn kích thước thẻ sản phẩm */
+.product-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    background: #fff;
+    transition: 0.3s ease;
+    width: 240px;
+    min-height: 320px; /* đảm bảo thẻ đều chiều cao */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+    /* Hình sản phẩm cố định tỷ lệ */
+    .product-card img {
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin: 0 auto 10px;
+        transition: transform 0.3s ease;
+    }
+
+    /* Tên và giá */
+    .product-card h4 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        margin: 5px 0;
+    }
+
+    .product-card .price {
+        color: #c0392b;
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+    /* Hiệu ứng hover */
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 40px 0;
+    position: sticky;
+    bottom: 0;
+    background-color: #fafafa;
+    padding: 10px 0;
+    z-index: 10;
+}
+
+.page-btn {
+    border: none;
+    background-color: #e0e0e0;
+    color: #333;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+    .page-btn:hover {
+        background-color: #2d2a6e;
+        color: #fff;
+    }
+
+    .page-btn.active {
+        background-color: #2d2a6e;
+        color: white;
+        pointer-events: none;
+    }
+
