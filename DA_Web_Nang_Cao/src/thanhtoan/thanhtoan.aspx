@@ -8,8 +8,8 @@
     <title>Thanh Toán</title>
 
     <link href="Styles/style.css" rel="stylesheet" />
-     <link rel="stylesheet" href="../component/header/header.css" />
-    <link rel="stylesheet" href="../component/footer/footer.css" />
+     <link rel="stylesheet" href="../component/header/header.css?v=124" />
+    <link rel="stylesheet" href="../component/footer/footer.css?v=123" />
 
     <style>
         body {

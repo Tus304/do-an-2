@@ -45,7 +45,7 @@ namespace DA_Web_Nang_Cao.src.ChiTietSanPham
             using (SqlConnection conn = new SqlConnection(connStr))
             {
                 int idProduct=Convert.ToInt32(Request.QueryString["id"]);
-                string query = " SELECT idItems, img0, nameItem,price,descs,img1,img2,satus,origin FROM ITEMS WHERE  idItems = @id ORDER BY ITEMS.dates";
+                string query = " SELECT idItems, img0, nameItem,price,descs,img1,img2,satus,brand FROM ITEMS WHERE  idItems = @id ORDER BY ITEMS.dates";
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@id", idProduct);
                 conn.Open();
@@ -61,7 +61,7 @@ namespace DA_Web_Nang_Cao.src.ChiTietSanPham
                         img22.ImageUrl = dr["img2"].ToString();
                         lblTinhTrang.Text = dr["satus"].ToString();
                         lblGiaGoc.Text = dr["price"].ToString();
-                        lblXuatXu.Text = dr["origin"].ToString();
+                        lblXuatXu.Text = dr["brand"].ToString();
                     
                 }
             }
@@ -114,7 +114,7 @@ namespace DA_Web_Nang_Cao.src.ChiTietSanPham
                     cmd.Parameters.AddWithValue("@quantity", Convert.ToInt32(txtSoLuong.Text));
                     cmd.Parameters.AddWithValue("@idUsers", userId); 
                     cmd.Parameters.AddWithValue("@idItems", productId);
-
+      
                     con.Open();
                     cmd.ExecuteNonQuery();
                 }

@@ -41,7 +41,7 @@ body {
 
 .topHeader {
     padding: 10px 4em;
-    background-color: #2d2a6e;
+    background-color: #c49a6c;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -98,8 +98,8 @@ body {
     color: #96ae00;
 }
 .linkPageChoose {
-    color: #96ae00;
-    text-decoration:none;
+    color: #2d2a6e;
+    text-decoration: none;
 }
 
 .toolBar {
@@ -154,6 +154,7 @@ body {
 
 .iconDown {
     text-align: end;
+   
 }
 
 .ctProduct {
@@ -305,4 +306,16 @@ body {
     background-color: transparent;
     cursor: pointer;
     border: none;
+}
+
+
+
+.headerMain {
+    position: relative;
+    z-index: 1000;
+}
+
+.linkPage {
+    position: relative;
+    z-index: 1100;
 }

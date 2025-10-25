@@ -1,104 +1,79 @@
-﻿body {
-}
-.footer {
-
-    background-color: #2d2a6e;
-    padding:30px 80px;
-}
-.topFooter{
-    padding-bottom:45px;
-    margin:20px 0;
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    border-bottom: 1px gray solid;
-    
-}
-.imgTopFooter{
-    width:50px;
-    height:auto;
-}
-.itemTopFooter{
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    gap:10px;
-}
-.title1TopFooter {
+﻿.footer {
+    background-image: url('https://demo037099.web30s.vn/datafiles/web30s/upload/images/7000-7100/30S-03-7099/footer-bg.jpg');
+    background-size: cover;
+    background-position: center;
     color: #fff;
-    font-size: 18px;
-    font-weight: 600
+    padding: 60px 80px;
+    font-family: 'Segoe UI', sans-serif;
 }
-.title2TopFooter {
-    color: #b0afcc;
-    font-size: 16px;
-    font-weight: 400;
-}
-.mainFooter{
+
+.footer-container {
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
 }
-.iconAndContentMainFooter {
-    cursor:pointer;
-    margin: 15px 0;
-    display: flex;
-    align-items:center;
-    gap: 5px;
-}
-.iconAndContentMainFooter:hover .iconMainFooter, .iconAndContentMainFooter:hover .contentDetailMainFooter {
-    stroke: #ff6a00;
-    color: #ff6a00;
-}
-.contentDetailMainFooter {
+
+.footer-column h3 {
+    color: #d4b37f;
     margin-bottom: 15px;
-    cursor: pointer;
-    color: #b0afcc;
-    font-size: 16px
+    font-size: 20px;
 }
-.titleContentMainFooter {
-    margin:40px 0;
+
+.footer-column p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.footer-logo {
+    font-size: 26px;
+    font-family: 'Brush Script MT', cursive;
     color: #fff;
-    font-size: 18px;
-    font-weight: 600
-}
-.iconMainFooter {
-    margin-bottom:15px;
-    stroke: #b0afcc;
-}
-.iconPhoneContentMainFooter {
-    color: #ff6a00;
-    font-size: 18px;
-    font-weight: 600
-}
-.iconAndContentMainFooter:hover .iconPhoneContentMainFooter {
-    color: #96ae00;
-}
-.iconBottomMainFooter {
-    width: 40px;
-    height: 40px;
-    fill: #b0afcc
-}
-.iconBottomMainFooter:hover{
-    fill: #ff6a00;
 }
 
-.buttonRegisterMainFooter {
+.footer a {
+    color: #d4b37f;
+    text-decoration: none;
+}
 
-    cursor:pointer;
-    width:100%;
-    border-radius:10px;
-    padding:10px;
-    margin-top:15px;
-    background-color: #96ae00;
-    outline:none;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:5px
+.certify {
+    margin-top: 10px;
+    width: 160px;
+    background-color: #fff;
+    border-radius: 5px;
 }
-.buttonRegisterMainFooter:hover{
-    background-color: #ff6a00;
+
+.subscribe {
+    display: flex;
+    margin-top: 10px;
 }
-.contentDetailMainFooter:hover {
-    color: #ff6a00;
+
+    .subscribe input {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 3px 0 0 3px;
+        outline: none;
+    }
+
+    .subscribe button {
+        background-color: #d4b37f;
+        border: none;
+        padding: 0 15px;
+        cursor: pointer;
+        border-radius: 0 3px 3px 0;
+    }
+
+.payment-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
 }
+
+    .payment-icons img {
+        height: 28px;
+        background-color: #fff;
+        border-radius: 5px;
+        padding: 3px;
+    }

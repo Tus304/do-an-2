@@ -216,6 +216,7 @@
     <Content Include="src\LienHe\anh lien he.jpg" />
     <Content Include="src\LienHe\LienHe.aspx" />
     <Content Include="src\LienHe\LienHe.css" />
+    <Content Include="src\pages\home\header.js" />
     <Content Include="src\pages\home\home.aspx" />
     <Content Include="src\pages\home\home.css" />
     <Content Include="src\pages\product\product.aspx" />

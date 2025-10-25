@@ -1,6 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="headerHome.ascx.cs" Inherits="DA_Web_Nang_Cao.src.component.header.headerHome" %>
 
-<div>
     <div class="topHeader">
         <div class="informOpen">
             <span class="img">
@@ -23,7 +22,7 @@
     </div>
     <div class="headerMain">
         <div>
-            <img class="logo" src="https://demo037187.web30s.vn/datafiles/40264/upload/images/logo%281%29.png" />
+            <img class="logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz34H-LvuOFI0cO4YsNak1Sdg6dGDlyiNtzw&s" />
         </div>
         <div class="linkPage">
             <ul>
@@ -36,16 +35,7 @@
                    <svg class="iconDown" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#2d2a6e" viewBox="0 0 16 16">
                        <path fill-rule="evenodd" d="M8 1v12.293l3.646-3.647.708.708L8 15l-4.354-4.354.708-.708L8 13.293V1z" />
                    </svg>
-                    <div class="categoryProduct">
-                        
-                            <asp:Button CssClass="ctProduct" Text="Bột, Ngũ cốc" runat="server" CommandName="category" CommandArgument="Bột, Ngũ cốc" OnCommand="OnCommentCategoryHeader" />
-                            <asp:Button CssClass="ctProduct" Text="Rau củ quả" runat="server" CommandName="category" CommandArgument="Rau củ quả" OnCommand="OnCommentCategoryHeader" />
-                            <asp:Button CssClass="ctProduct" Text="Hải sản" runat="server" CommandName="category" CommandArgument="Hải Sản" OnCommand="OnCommentCategoryHeader" />
-                            <asp:Button CssClass="ctProduct" Text="Thực phẩm đông lạnh" runat="server" CommandName="category" CommandArgument="Thực Phẩm Đông Lạnh" OnCommand="OnCommentCategoryHeader" />
-                            <asp:Button CssClass="ctProduct" Text="Sushi & Sashimi Deli" runat="server" CommandName="category" CommandArgument="Sushi & Sashimi Deli" OnCommand="OnCommentCategoryHeader" />
-                            <asp:Button CssClass="ctProduct" Text="Thịt - Cá" runat="server" CommandName="category" CommandArgument="Thịt - Cá" OnCommand="OnCommentCategoryHeader" />
-                       
-                    </div>
+                 
                 </li>
                 <li><asp:Label runat="server" ID="lbl_serviceLink">DỊCH VỤ</asp:Label>
                     <svg class="iconDown" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#2d2a6e" viewBox="0 0 16 16">
@@ -95,8 +85,9 @@
 
                 </div>
                 <div class="payOrder" style="width: 190px; padding: 0; cursor: pointer">
-                    <p class="ctProduct">Đăng ký</p>
-                    <p class="ctProduct">Đăng nhập</p>
+                      <p class="ctProduct" onclick="window.location.href='../../dangkydangnhap/dangky.aspx'">Đăng ký</p>
+                      <p class="ctProduct" onclick="window.location.href='../../dangkydangnhap/login.aspx'">Đăng nhập</p>        
+                    
                 </div>
             </div>
             <div class="informOrder">
@@ -155,7 +146,7 @@
                                     <div>
                                         <p class="nameOrdered" style="color: #2d2a6e; font-size: 16px; font-weight: 500; margin: 0"><%# Eval("nameItem") %></p>
                                         <div class="priceAndQuantity" style="display: grid; grid-template-columns: 3fr 1fr; align-items: center">
-                                            <p class="priceOrdered" style="color: red"><%# Eval("promotion").ToString()=="0"? Eval("price").ToString() : Eval("promotion").ToString() %>đ</p>
+                                            <p class="priceOrdered" style="color: red"><%# Eval("promotion")?.ToString()=="0"? Eval("price")?.ToString() : Eval("promotion").ToString() %>đ</p>
                                             <div style="width: 20px; height: 20px; color: #fff; border-radius: 100%; display: flex; justify-content: center; align-items: center; background-color: #2d2a6e" class="quantityOrdered"><%# Eval("quantity") %></div>
                                         </div>
                                     </div>
@@ -184,4 +175,3 @@
 
 </div>
 
-</div>

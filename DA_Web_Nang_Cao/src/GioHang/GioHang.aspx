@@ -1,15 +1,18 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="GioHang.aspx.cs" Inherits="DA_Web_Nang_Cao.src.GioHang.GioHang" %>
 
+
+
 <%@ Register Src="../component/header/headerHome.ascx" TagPrefix="uc" TagName="Header" %>
 <%@ Register Src="../component/footer/footerHome.ascx" TagPrefix="ux" TagName="FooterHome" %>
+
 
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>Giỏ Hàng</title>
-    <link href="GioHang.css?v123" rel="stylesheet" />
-    <link rel="stylesheet" href="../component/header/header.css" />
-    <link rel="stylesheet" href="../component/footer/footer.css" />
+    <link href="GioHang.css?v=124" rel="stylesheet" />
+    <link rel="stylesheet" href="../component/header/header.css?v=127" />
+    <link rel="stylesheet" href="../component/footer/footer.css?v=126" />
 </head>
 <body>
 

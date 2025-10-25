@@ -9,51 +9,71 @@
 <head runat="server">
     <title></title>
     <link rel="stylesheet" href="../../component/header/header.css?v=126" />
-    <link rel="stylesheet" href="../../component/footer/footer.css" />
+    <link rel="stylesheet" href="../../component/footer/footer.css?v=126" />
     <link rel="stylesheet" href="home.css?v=124" />
-
+    <script type="text/javascript" src="<%= ResolveUrl("header.js") %>"></script>
 </head>
 <body>
     <form id="form1" runat="server">
         <uc:Header ID="headerHome" runat="server" />
-
         <div class="bodyHome">
-            <div class="topDeal">
-                <h2 class="deal">TOP DEAL</h2>
-                <h2 class="titleVegetable">Rau, Củ, Quả, sạch Giảm giá lớn </h2>
-                <p class="save">Tiết kiệm lên đến 50% cho đơn hàng đầu tiên</p>
-                <asp:HyperLink runat="server" CssClass="homeProduct" Text="Sản phẩm" NavigateUrl="/src/pages/product/product.aspx"></asp:HyperLink>
-            </div>
-            <div class="showItemProduct">
-
-                <div class="listCategoryProduct">
-                    <div class="category">
-                        <img class="imgCa" src="https://demo037187.web30s.vn/datafiles/40264/upload/files/category-1.png" />
-                        <h4 class="titleCategoryProduct">Bột, Ngũ cốc</h4>
-                    </div>
-                    <div class="category">
-                        <img class="imgCa" src="https://demo037187.web30s.vn/datafiles/40264/upload/files/category-9.png" />
-                        <h4 class="titleCategoryProduct">Rau Củ</h4>
-                    </div>
-                    <div class="category">
-                        <img class="imgCa" src="https://demo037187.web30s.vn/datafiles/40264/upload/files/category-10.png" />
-                        <h4 class="titleCategoryProduct">Hải Sản</h4>
-                    </div>
-                    <div class="category">
-                        <img class="imgCa" src="https://demo037187.web30s.vn/datafiles/40264/upload/files/category-6.png" />
-                        <h4 class="titleCategoryProduct">Thực Phẩm Đông Lạnh</h4>
-                    </div>
-                    <div class="category">
-                        <img class="imgCa" src="https://demo037187.web30s.vn/datafiles/40264/upload/files/category-8.png" />
-                        <h4 class="titleCategoryProduct">Sushi & Sashimi Deli</h4>
-                    </div>
-                    <div class="category">
-                        <img class="imgCa" src="https://demo037187.web30s.vn/datafiles/40264/upload/files/category-3.png" />
-                        <h4 class="titleCategoryProduct">Thịt - Cá</h4>
-                    </div>
+           <div class="hero-slider-container">
+        <div class="hero-slider">
+            
+            <%-- Slide 1: Máy pha cà phê (Thay thế URL bằng ảnh tối màu của bạn) --%>
+            <div class="slide active" style="background-image: url('<%= ResolveUrl("https://demo037099.web30s.vn/datafiles/33596/upload/images/banner/s1.jpg?t=1633939794") %>');">
+                <div class="banner-content">
+                    <h1 class="banner-title">KHÔNG GIAN CÀ PHÊ NĂNG LƯỢNG</h1>
+                    <p class="banner-desc">Cung cấp những ly cà phê tuyệt hảo và đa dạng theo sở thích từng vị khách hàng.</p>
+                    <a href="#" class="cta-button">XEM THÊM</a>
                 </div>
+            </div>
+
+            <%-- Slide 2: Hạt cà phê/Sản phẩm --%>
+            <div class="slide" style="background-image: url('<%= ResolveUrl("https://demo037099.web30s.vn/datafiles/33596/upload/images/banner/s2.jpg?t=1752922620") %>');">
+                <div class="banner-content">
+                    <h1 class="banner-title">TINH HOA HẠT CÀ PHÊ VIỆT</h1>
+                    <p class="banner-desc">Chúng tôi tuyển chọn những hạt cà phê Arabica và Robusta tốt nhất từ cao nguyên.</p>
+                    <a href="#" class="cta-button">MUA NGAY</a>
+                </div>
+            </div>
+
+            <%-- Slide 3: Khuyến mãi --%>
+            <div class="slide" style="background-image: url('<%= ResolveUrl("https://demo037099.web30s.vn/datafiles/33596/upload/images/banner/s1.jpg?t=1633939794") %>');">
+                <div class="banner-content">
+                    <h1 class="banner-title">ƯU ĐÃI ĐẶC BIỆT THÁNG NÀY</h1>
+                    <p class="banner-desc">Giảm giá 20% cho tất cả các loại máy pha cà phê cao cấp.</p>
+                    <a href="#" class="cta-button">ĐẶT HÀNG</a>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Nút chuyển Slide: Gọi hàm JavaScript -->
+     
+    </div>
+
+
+                   <div class="intro-bar">
+    <div class="container-intro">
+        <div class="intro-item">
+            <img src="https://demo037099.web30s.vn/datafiles/33596/upload/images/icon-1.png?t=1752922604);" alt="Đa dạng cà phê" />
+            <h3>ĐA DẠNG CÀ PHÊ</h3>
+            <p>Các loại cà phê rang xay nguyên hạt, pha phin, pha máy, Espresso...</p>
+        </div>
+        <div class="intro-item">
+            <img src="https://demo037099.web30s.vn/datafiles/33596/upload/images/icon-2.png?t=1752922604" alt="Hương thơm tuyệt vời" />
+            <h3>HƯƠNG THƠM TUYỆT VỜI</h3>
+            <p>Thưởng thức hương vị tinh túy của đất trời với niềm đam mê cà phê.</p>
+        </div>
+        <div class="intro-item">
+            <img src="https://demo037099.web30s.vn/datafiles/33596/upload/images/icon-3.png?t=1752922604" alt="Chất lượng cao" />
+            <h3>CHẤT LƯỢNG CAO</h3>
+            <p>Niềm tự hào là sản phẩm cà phê rang xay nguyên chất.</p>
+        </div>
+    </div>
+</div>
                 <div class="cleanFood">
-                    <p class="food">Thực phẩm sạch</p>
                     <h3 class="newProduct">Sản Phẩm Mới</h3>
                     <div class="listNewProduct">
                         <asp:Repeater ID="rptProducts" runat="server">
@@ -83,7 +103,7 @@
                         <div class="titleTimeSpecialProduct">
                             <div class="titleSpecialProduct">
                                 <h2 class="titleSP">Sản phẩm ưu đãi <u style="color: #96ae00">trong tuần!</u></h2>
-                                <p style="text-align: end">A virtual assistant collects the products from your list</p>
+                               
                             </div>
                             <div class="timeSpecialProduct">
                                 <div class="timeSell">
@@ -151,28 +171,8 @@
                         </div>
                     </div>
                      
-                    <div class="freshHome">
-                        <div class="freshFood1">
-                            <h2 class="titleFreshHome">THỰC PHẨM TƯƠI 
-                                <br />
-                                100% TỪ THIÊN NHIÊN</h2>
-                            <button class="buttonFreshHome">SẢN PHẨM</button>
-                        </div>
-                        <div class="freshFood2">
-                            <h2 class="titleFreshHome">LÀM BỮA SÁNG CỦA BẠN
-                                <br />
-                                KHỎE MẠNH & NHẸ NHÀNG</h2>
-                            <button class="buttonFreshHome">SẢN PHẨM</button>
-                        </div>
-                        <div class="freshFood3">
-                            <h2 class="titleFreshHome">SẢN PHẨM HỮU CƠ HÀM
-                                <br />
-                                LƯỢNG DINH DƯỠNG CAO NHẤT</h2>
-                            <button class="buttonFreshHome">SẢN PHẨM</button>
-                        </div>
-                    </div>
+                  
                     <div class="cleanFood">
-                        <p class="food">Thực phẩm sạch</p>
                         <h3 class="newProduct">Sản phẩm bán chạy</h3>
                         <div class="listNewProduct">
                             <asp:Repeater ID="rptSpecialProductPromotion" runat="server">
@@ -198,8 +198,7 @@
                             </asp:Repeater>
                         </div>
                         <div class="foodGuide">
-                            <p class="food">Thực phẩm sạch</p>
-                            <h3 class="newProduct">Cẩm Nang Chọn Thực phẩm</h3>
+                           
                             <div class="foodSelectionHuide">
 
                                 <asp:Repeater ID="rptFoodGuide" runat="server">
@@ -221,7 +220,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+      
         <ux:FooterHome ID="footerHome" runat="server" />
     </form>
 </body>

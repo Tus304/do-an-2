@@ -18,6 +18,7 @@ namespace DA_Web_Nang_Cao.src.dangkydangnhap
             lblCaptcha.Text = captcha;
             Session["Captcha"] = captcha;
         }
+
         private string GenerateRandomCaptchaCode()
         {
             string chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -37,64 +38,83 @@ namespace DA_Web_Nang_Cao.src.dangkydangnhap
                 GenerateCaptcha();
             }
         }
+
         protected void btnRegister_Click(object sender, EventArgs e)
         {
-            if (txtCaptcha.Text != Session["Captcha"].ToString())
+            // Kiểm tra mã Captcha
+            if (txtCaptcha.Text != Session["Captcha"]?.ToString())
             {
-                lblMessage.Text = "Mã bảo mật không đúng!";
+                lblMessage.Text = "❌ Mã bảo mật không đúng!";
                 GenerateCaptcha();
                 return;
             }
 
+            // Lấy dữ liệu từ form
             string name = txtFullName.Text.Trim();
             string phone = txtPhone.Text.Trim();
             string email = txtEmail.Text.Trim();
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text.Trim();
+            string confirmPassword = txtConfirmPassword.Text.Trim();
             string address = txtAddress.Text.Trim();
-            string role = txtConfirmPassword.Text.Trim();
 
-            string DefaultConnection = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
-
-            using (SqlConnection conn = new SqlConnection(DefaultConnection))
+            // Kiểm tra mật khẩu khớp nhau
+            if (password != confirmPassword)
             {
-                conn.Open();
-                string checkEmailSql = "SELECT COUNT(*) FROM USERS WHERE emails = @checkEmail";
-                using (SqlCommand checkCmd = new SqlCommand(checkEmailSql, conn))
-                {
-                    checkCmd.Parameters.AddWithValue("@checkEmail", email);
-                    int emailCount = (int)checkCmd.ExecuteScalar();
+                lblMessage.Text = "❌ Mật khẩu xác nhận không khớp!";
+                GenerateCaptcha();
+                return;
+            }
 
-                    if (emailCount > 0)
-                    {
-                        lblMessage.Text = "Email đã tồn tại. Vui lòng sử dụng email khác.";
-                        GenerateCaptcha();
-                        return;
-                    }
-                }
-                string sql = @"INSERT INTO USERS (names, phones, emails, userNames, passwords, roles, addresss, moneys)
-                           VALUES (@name, @phone, @email, @username, @password, @role, @address, @money)";
+            string connStr = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
 
-                SqlCommand cmd = new SqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("@name", name);
-                cmd.Parameters.AddWithValue("@phone", phone);
-                cmd.Parameters.AddWithValue("@email", string.IsNullOrEmpty(email) ? (object)DBNull.Value : email);
-                cmd.Parameters.AddWithValue("@username", username);
-                cmd.Parameters.AddWithValue("@password", password);
-                cmd.Parameters.AddWithValue("@role", role);
-                cmd.Parameters.AddWithValue("@address", address);
-                cmd.Parameters.AddWithValue("@money", 0);
-
-                try
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connStr))
                 {
                     conn.Open();
-                    cmd.ExecuteNonQuery();
-                    Response.Redirect("/src/dangkydangnhap/login");
+
+                    // Kiểm tra email trùng
+                    string checkEmailSql = "SELECT COUNT(*) FROM USERS WHERE emails = @checkEmail";
+                    using (SqlCommand checkCmd = new SqlCommand(checkEmailSql, conn))
+                    {
+                        checkCmd.Parameters.AddWithValue("@checkEmail", email);
+                        int emailCount = (int)checkCmd.ExecuteScalar();
+
+                        if (emailCount > 0)
+                        {
+                            lblMessage.Text = "⚠️ Email đã tồn tại. Vui lòng sử dụng email khác.";
+                            GenerateCaptcha();
+                            return;
+                        }
+                    }
+
+                    // Thêm tài khoản mới
+                    string insertSql = @"INSERT INTO USERS 
+                        (names, phones, emails, userNames, passwords, roles, addresss, moneys)
+                        VALUES (@name, @phone, @email, @username, @password, @role, @address, @money)";
+
+                    using (SqlCommand cmd = new SqlCommand(insertSql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@name", name);
+                        cmd.Parameters.AddWithValue("@phone", phone);
+                        cmd.Parameters.AddWithValue("@email", string.IsNullOrEmpty(email) ? (object)DBNull.Value : email);
+                        cmd.Parameters.AddWithValue("@username", username);
+                        cmd.Parameters.AddWithValue("@password", password); // Có thể mã hóa SHA256 tại đây nếu cần
+                        cmd.Parameters.AddWithValue("@role", "User"); // Mặc định là user
+                        cmd.Parameters.AddWithValue("@address", address);
+                        cmd.Parameters.AddWithValue("@money", 0);
+
+                        cmd.ExecuteNonQuery();
+                    }
                 }
-                catch (Exception ex)
-                {
-                    lblMessage.Text = "Lỗi: " + ex.Message;
-                }
+
+                // Đăng ký xong → chuyển đến trang đăng nhập
+                Response.Redirect("/src/dangkydangnhap/login");
+            }
+            catch (Exception ex)
+            {
+                lblMessage.Text = "❌ Lỗi: " + ex.Message;
             }
         }
 
@@ -112,7 +132,6 @@ namespace DA_Web_Nang_Cao.src.dangkydangnhap
             txtPassword.Text = "";
             txtPhone.Text = "";
             txtUsername.Text = "";
-           
         }
     }
 }

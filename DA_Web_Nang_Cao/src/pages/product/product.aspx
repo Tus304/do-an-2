@@ -8,7 +8,7 @@
 <head runat="server">
     <title></title>
     <link rel="stylesheet" href="../../component/header/header.css?v=126" />
-    <link rel="stylesheet" href="../../component/footer/footer.css" />
+    <link rel="stylesheet" href="../../component/footer/footer.css?v=126" />
     <link rel="stylesheet" href="product.css?v=127" />
 </head>
 <body>
@@ -24,13 +24,14 @@
                     <div class="leftMainProduct">
                         <h3 style="color: #41464c; font-weight: 500">DANH MỤC SẢN PHẨM</h3>
                         <ul class="categoryMainProduct">
-                            <li class="titleCategoryMainProduct"><asp:Label runat="server" ID="titleCategoryProduct1">Bột, Ngũ cốc</asp:Label> <asp:Button runat="server" cssClass="buttonCategoryProduct" CommandName="category" CommandArgument="Bột, Ngũ cốc" OnCommand="OnCommentCategory" /></li>
-                            <li class="titleCategoryMainProduct"><asp:Label runat="server" ID="titleCategoryProduct2">Rau củ quả</asp:Label>  <asp:Button runat="server" cssClass="buttonCategoryProduct" CommandName="category1" CommandArgument="Rau củ quả"  OnCommand="OnCommentCategory" /></li>
-                            <li class="titleCategoryMainProduct"><asp:Label runat="server" ID="titleCategoryProduct3">Hải sản</asp:Label> <asp:Button runat="server" cssClass="buttonCategoryProduct" CommandName="category2" CommandArgument="Hải Sản"  OnCommand="OnCommentCategory"/></li>
-                            <li class="titleCategoryMainProduct"><asp:Label runat="server" ID="titleCategoryProduct4">Thực phẩm đông lạnh</asp:Label> <asp:Button runat="server" cssClass="buttonCategoryProduct" CommandName="category3" CommandArgument="Thực Phẩm Đông Lạnh" OnCommand="OnCommentCategory" /></li>
-                            <li class="titleCategoryMainProduct"><asp:Label runat="server" ID="titleCategoryProduct5">Sushi & Sashimi Deli</asp:Label> <asp:Button runat="server" cssClass="buttonCategoryProduct" CommandName="category4" CommandArgument="Sushi & Sashimi Deli" OnCommand="OnCommentCategory"/></li>
-                            <li class="titleCategoryMainProduct"><asp:Label runat="server" ID="titleCategoryProduct6">Thịt - cá</asp:Label> <asp:Button runat="server" cssClass="buttonCategoryProduct" CommandName="category5" CommandArgument="Thịt - Cá" OnCommand="OnCommentCategory" /></li>
+                            <li class="titleCategoryMainProduct"><asp:Label runat="server" ID="titleCategoryProduct1">Trung Nguyên Legend</asp:Label> <asp:Button runat="server" cssClass="buttonCategoryProduct" CommandName="category" CommandArgument="Trung Nguyên Legend" OnCommand="OnCommentCategory" /></li>
+                            <li class="titleCategoryMainProduct"><asp:Label runat="server" ID="titleCategoryProduct2">Nescafe</asp:Label>  <asp:Button runat="server" cssClass="buttonCategoryProduct" CommandName="category1" CommandArgument="Nescafe"  OnCommand="OnCommentCategory" /></li>
+                            <li class="titleCategoryMainProduct"><asp:Label runat="server" ID="titleCategoryProduct3">Mê Trang</asp:Label> <asp:Button runat="server" cssClass="buttonCategoryProduct" CommandName="category2" CommandArgument="Mê Trang"  OnCommand="OnCommentCategory"/></li>
+                            <li class="titleCategoryMainProduct"><asp:Label runat="server" ID="titleCategoryProduct4">Phúc Long Tea</asp:Label> <asp:Button runat="server" cssClass="buttonCategoryProduct" CommandName="category3" CommandArgument="Phúc Long Tea" OnCommand="OnCommentCategory" /></li>
+                            <li class="titleCategoryMainProduct"><asp:Label runat="server" ID="titleCategoryProduct5">illy</asp:Label> <asp:Button runat="server" cssClass="buttonCategoryProduct" CommandName="category4" CommandArgument="illy" OnCommand="OnCommentCategory"/></li>
+                            
                         </ul>
+
                         <div class="newProductMain">
                             <h3 style="color: #41464c; font-weight: 500">SẢN PHẨM MỚI</h3>
                             <asp:Repeater runat="server" ID="rptListEarlyProduct">
@@ -55,21 +56,16 @@
                             <div class="originProduct">
                                 <h3 style="color: #41464c; font-weight: 500">XUẤT XỨ</h3>
                                 <asp:CheckBoxList ID="checkBocListOrigin" runat="server" CssClass="customCheckboxlist" AutoPostBack="true" OnSelectedIndexChanged="cbLocation_SelectedIndexChanged">
-                                    <asp:ListItem Text="Hà Nội" Value="Hà Nội"></asp:ListItem>
-                                    <asp:ListItem Value="Hồ Chí Minh" Text="Hồ Chí Minh"></asp:ListItem>
-                                    <asp:ListItem Value="Lâm Đồng" Text="Lâm Đồng"></asp:ListItem>
-                                    <asp:ListItem Value="Tiên Giang" Text="Tiên Giang"></asp:ListItem>
-                                    <asp:ListItem Value="Đắk Lắk" Text="Đắk Lắk"></asp:ListItem>
+                                    <asp:ListItem Text="trong nước" Value="trong nước"></asp:ListItem>
+                                    <asp:ListItem Value="ngoài nước" Text="ngoài nước"></asp:ListItem>
                                 </asp:CheckBoxList>
                             </div>
                             <div class="weightsProduct">
                                 <h3 style="color: #41464c; font-weight: 500">KHỐI LƯỢNG</h3>
                                 <asp:CheckBoxList ID="checkBocListWeight" runat="server" CssClass="customCheckboxlist" AutoPostBack="true" OnSelectedIndexChanged="cbLocation_SelectedIndexChanged">
-                                    <asp:ListItem Text="300g" Value="300g"></asp:ListItem>
+                                    <asp:ListItem Text="250g" Value="250g"></asp:ListItem>
                                     <asp:ListItem Value="500g" Text="500g"></asp:ListItem>
                                     <asp:ListItem Value="1kg" Text="1kg"></asp:ListItem>
-                                    <asp:ListItem Value="1.5kg" Text="1.5kg"></asp:ListItem>
-                                    <asp:ListItem Value="2kg" Text="2kg"></asp:ListItem>
                                 </asp:CheckBoxList>
                             </div>
                         </div>
@@ -78,8 +74,8 @@
                     <div class="leftMainProduct">
                         <div class="imgRightMainProduct">
 
-                            <p class="contentInProduct">THỰC PHẨM SỨC KHỎE</p>
-                            <h2 style="color: #41464c; font-weight: 500; margin: 0 0 0 25px;">THỰC PHẨM TƯƠI SẠCH 100% TỪ THIÊN NHIÊN</h2>
+                            <p class="contentInProduct">CAM KẾT CHẤT LƯỢNG</p>
+                            <h2 style="color: #41464c; font-weight: 500; margin: 0 0 0 25px;">CAFE  CHÍNH HÃNG 100% </h2>
                         </div>
                         <div class="listNewProducts">
                             <asp:Repeater ID="rptProductsItem" runat="server">

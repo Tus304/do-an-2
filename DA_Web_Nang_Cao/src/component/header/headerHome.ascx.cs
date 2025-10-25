@@ -20,11 +20,7 @@ namespace DA_Web_Nang_Cao.src.component.header
             if (!IsPostBack)
             {
                 string userId = GetUserIdFromCookie();
-                if (userId == null)
-                {
-                    Response.Redirect("/src/dangkydangnhap/login");
-                    return;
-                }
+               
                 GetOrderProduct();
                 LoadOrderList();
                 p_boxSearch.Visible = false;
@@ -105,9 +101,12 @@ namespace DA_Web_Nang_Cao.src.component.header
         public List<modelUsers> GetTotalMony()
         {
             List<modelUsers> user = new List<modelUsers>();
-            try
-            {
                 string userId = GetUserIdFromCookie();
+                if (userId != null)
+                {
+                     try
+            {
+                
                 string contro = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
                 using (SqlConnection con = new SqlConnection(contro))
                 {
@@ -133,6 +132,8 @@ namespace DA_Web_Nang_Cao.src.component.header
                 Response.Write("Lỗi: " + ex.Message);
 
             }
+                }
+         
             return user;
         }
         public List<modelItems> GetOrderProduct()
@@ -144,7 +145,9 @@ namespace DA_Web_Nang_Cao.src.component.header
             using (SqlConnection con = new SqlConnection(contro))
             {
                 string userId = GetUserIdFromCookie();
-                string query = @"SELECT ITEMS.idItems, ITEMS.img0, ITEMS.promotion, ITEMS.nameItem, ITEMS.price,quantity FROM ORDERS
+                if(userId != null)
+                {
+                  string query = @"SELECT ITEMS.idItems, ITEMS.img0, ITEMS.promotion, ITEMS.nameItem, ITEMS.price,quantity FROM ORDERS
                                 JOIN ITEMS ON ORDERS.idItems = ITEMS.idItems 
                                 JOIN USERS ON ORDERS.idUsers = USERS.idUsers WHERE USERS.idUsers=@USERSidUsers ORDER BY ITEMS.dates";
 
@@ -185,6 +188,8 @@ namespace DA_Web_Nang_Cao.src.component.header
                     Response.Write("Lỗi: " + ex.Message);
 
                 }
+                }
+               
             }
 
             return modelItems;

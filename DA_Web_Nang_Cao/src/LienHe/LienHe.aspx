@@ -8,10 +8,11 @@
 <head runat="server">
     <title>Liên Hệ</title>
     <link href="LienHe.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../component/header/header.css" />
-    <link rel="stylesheet" href="../component/footer/footer.css" />
+    <link rel="stylesheet" href="../component/header/header.css?=123" />
+    <link rel="stylesheet" href="../component/footer/footer.css?=123" />
 </head>
 <body>
+
     <form id="form1" runat="server">
         <uc:Header ID="headerHome" runat="server" />
         <div class="message-box">
@@ -88,9 +89,9 @@
             <div class="info-section">
                 <img src="anh lien he.jpg" alt="Liên hệ" />
                 <ul>
-                    <li>📍 344 Huỳnh Tấn Phát, Q.7, TP.HCM</li>
+                    <li>📍 27 lê văn lương - thanh xuân - hà nội </li>
                     <li>📞 1900 9477</li>
-                    <li>📧 admin@demo037187.web30s.vn</li>
+                    <li>📧 admin037187@gmail.com</li>
                 </ul>
             </div>
         </div>

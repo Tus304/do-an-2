@@ -78,15 +78,6 @@ namespace DA_Web_Nang_Cao.src.product
         protected global::System.Web.UI.WebControls.Label titleCategoryProduct5;
 
         /// <summary>
-        /// titleCategoryProduct6 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label titleCategoryProduct6;
-
-        /// <summary>
         /// rptListEarlyProduct control.
         /// </summary>
         /// <remarks>

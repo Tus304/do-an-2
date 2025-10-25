@@ -24,12 +24,6 @@ namespace DA_Web_Nang_Cao.src.home
 
             if (!IsPostBack)
             {
-                string userId = GetUserIdFromCookie();
-                if (userId == null)
-                {
-                    Response.Redirect("/src/dangkydangnhap/login");
-                    return;
-                }
                 LoadData();
             }
 
@@ -109,7 +103,7 @@ namespace DA_Web_Nang_Cao.src.home
 
             using (SqlConnection conn = new SqlConnection(conStr))
             {
-                string query = @"select idItems,img0,price,promotion,nameItem,descs,satus,origin FROM ITEMS WHERE satus='Còn hàng' ORDER BY promotion DESC   OFFSET 0 ROWS  FETCH NEXT 1 ROWS ONLY";
+                string query = @"select idItems,img0,price,promotion,nameItem,descs,satus,brand FROM ITEMS WHERE satus='Còn hàng' ORDER BY promotion DESC   OFFSET 0 ROWS  FETCH NEXT 1 ROWS ONLY";
                 SqlCommand cmd = new SqlCommand(query, conn);
                 try
                 {
@@ -134,7 +128,7 @@ namespace DA_Web_Nang_Cao.src.home
                             img0 = reader["img0"].ToString(),
                             descs = descSplit[0],
                             satus = reader["satus"].ToString(),
-                            origin = reader["origin"].ToString()
+                            origin = reader["brand"].ToString()
 
                         };
                         products.Add(item);
@@ -238,7 +232,8 @@ namespace DA_Web_Nang_Cao.src.home
             {
               
                 Response.Redirect("/src/dangkydangnhap/login");
-                
+                return;
+
             }
             string userId = GetUserIdFromCookie();
             string productId = e.CommandArgument.ToString();

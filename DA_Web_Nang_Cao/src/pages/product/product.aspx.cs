@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Diagnostics;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -48,12 +49,7 @@ namespace DA_Web_Nang_Cao.src.product
             headerHome1.categoryProduct += categoryControl_ClickCategory;
             if (!IsPostBack)
             {
-                string userId = GetUserIdFromCookie();
-                if (userId == null)
-                {
-                    Response.Redirect("/src/dangkydangnhap/login");
-                    return;
-                }
+               
                 pageLoad();
             }
 
@@ -146,7 +142,7 @@ namespace DA_Web_Nang_Cao.src.product
             }
             return product;
         }
-        public List<modelItems> GetProductItem(int skip, List<string> origins, List<string> weight, string category, string search)
+        public List<modelItems> GetProductItem(int skip, List<string> brand, List<string> weight, string category, string search)
         {
             indexToStyle = skip;
            
@@ -162,16 +158,16 @@ namespace DA_Web_Nang_Cao.src.product
                     string query = @"SELECT idItems, img0, price, promotion, nameItem 
                              FROM ITEMS WHERE 1=1";
 
-                    if (origins != null && origins.Count > 0)
+                    if (brand != null && brand.Count > 0)
                     {
                         List<string> parameters = new List<string>();
-                        for (int i = 0; i < origins.Count; i++)
+                        for (int i = 0; i < brand.Count; i++)
                         {
-                            string paramName = "@origin" + i;
+                            string paramName = "@brand" + i;
                             parameters.Add(paramName);
-                            cmd.Parameters.AddWithValue(paramName, origins[i]);
+                            cmd.Parameters.AddWithValue(paramName, brand[i]);
                         }
-                        query += " AND origin IN (" + string.Join(",", parameters) + ")";
+                        query += " AND kindOfItem  IN (" + string.Join(",", parameters) + ")";
                     }
                     if (weight != null && weight.Count > 0)
                     {
@@ -186,8 +182,8 @@ namespace DA_Web_Nang_Cao.src.product
                     }
                     if (!string.IsNullOrWhiteSpace(category))
                     {
-                        query += " AND kindOfItem = @kindOfItem";
-                        cmd.Parameters.AddWithValue("@kindOfItem", category);
+                        query += " AND brand = @brand";
+                        cmd.Parameters.AddWithValue("@brand", category);
                     }
                     if (!string.IsNullOrEmpty(search))
                     {
@@ -263,7 +259,7 @@ namespace DA_Web_Nang_Cao.src.product
 
             pageLoad();
         }
-        public List<PageData> GetTotalRows(List<string> origins, List<string> weight, string category, string search)
+        public List<PageData> GetTotalRows(List<string> brand, List<string> weight, string category, string search)
         {
             List<PageData> list = new List<PageData>();
             string conStr = ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
@@ -274,16 +270,16 @@ namespace DA_Web_Nang_Cao.src.product
                 string query = "SELECT COUNT(*) FROM ITEMS WHERE 1=1";
 
 
-                if (origins != null && origins.Count > 0)
+                if (brand != null && brand.Count > 0)
                 {
                     List<string> parameters = new List<string>();
-                    for (int i = 0; i < origins.Count; i++)
+                    for (int i = 0; i < brand.Count; i++)
                     {
-                        string paramName = "@origin" + i;
+                        string paramName = "@brand" + i;
                         parameters.Add(paramName);
-                        cmd.Parameters.AddWithValue(paramName, origins[i]);
+                        cmd.Parameters.AddWithValue(paramName, brand[i]);
                     }
-                    query += " AND origin IN (" + string.Join(",", parameters) + ")";
+                    query += " AND kindOfItem  IN (" + string.Join(",", parameters) + ")";
                 }
                 if (weight != null && weight.Count > 0)
                 {
@@ -298,8 +294,8 @@ namespace DA_Web_Nang_Cao.src.product
                 }
                 if (!string.IsNullOrWhiteSpace(category))
                 {
-                    query += " AND kindOfItem = @kindOfItem";
-                    cmd.Parameters.AddWithValue("@kindOfItem", category);
+                    query += " AND brand = @brand";
+                    cmd.Parameters.AddWithValue("@brand", category);
                 }
                 if (!string.IsNullOrWhiteSpace(search))
                 {
@@ -327,12 +323,12 @@ namespace DA_Web_Nang_Cao.src.product
             category = e.CommandArgument.ToString();
             List<string> categories = new List<string>
             {
-                "Bột, Ngũ cốc",
-                "Rau củ quả",
-                "Hải Sản",
-                "Thực Phẩm Đông Lạnh",
-                "Sushi & Sashimi Deli",
-                "Thịt - Cá"
+                "Trung Nguyên Legend",
+                "Nescafe",
+                "Mê Trang",
+                "Phúc Long Tea",
+                "illy",
+                
             };
 
 
@@ -343,7 +339,7 @@ namespace DA_Web_Nang_Cao.src.product
                 titleCategoryProduct3,
                 titleCategoryProduct4,
                 titleCategoryProduct5,
-                titleCategoryProduct6
+               
             };
 
             for (int i = 0; i < categories.Count; i++)
@@ -357,7 +353,7 @@ namespace DA_Web_Nang_Cao.src.product
                     titles[i].CssClass = "titleCategoryMainProduct";
                 }
             }
-            pageLoad();
+            pageLoad(); 
         }
 
         protected void cbLocation_SelectedIndexChanged(object sender, EventArgs e)

@@ -95,20 +95,6 @@ body {
     margin: 60px 0;
 }
 
-.food {
-    color: #96ae00;
-    text-align: center;
-    font-size: 20px;
-    margin-bottom: 5px;
-}
-
-.newProduct {
-    color: #2d2a6e;
-    text-align: center;
-    font-size: 32px;
-    margin-bottom: 30px;
-}
-
 .productItem {
     box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
     border-radius: 5px;
@@ -125,7 +111,11 @@ body {
     height: 100%;
     object-fit: cover;
 }
-
+.newProduct{
+    text-align:center;
+    color:orange;
+    font-size:20pt;
+}
 .nameNewProduct {
     color: #2d2a6e;
     text-align: center;
@@ -225,29 +215,6 @@ body {
     align-items: center;
     gap: 30px;
 }
-
-.freshHome {
-    margin: 50px 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 20px;
-}
-
-.freshFood1 {
-    width: 100%;
-    background-image: url("https://demo037187.web30s.vn/datafiles/40264/upload/images/banner/banner-1.png");
-}
-
-.freshFood2 {
-    width: 100%;
-    background-image: url("https://demo037187.web30s.vn/datafiles/40264/upload/images/banner/banner-2.png");
-}
-
-.freshFood3 {
-    width: 100%;
-    background-image: url("https://demo037187.web30s.vn/datafiles/40264/upload/images/banner/banner-3.png");
-}
-
 .freshFood1, .freshFood2, .freshFood3 {
     border-radius: 10px;
     padding: 50px 20px;
@@ -303,3 +270,165 @@ body {
     .learnMore:hover {
         color: orange;
     }
+
+
+
+/* --- HERO BANNER SLIDER --- */
+
+.hero-slider-container {
+    width: 100%;
+    height: 600px; /* Chiều cao banner */
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* Ẩn slide */
+    transition: opacity 1.5s ease-in-out;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 10%;
+    /* Lớp phủ đen mờ */
+    box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.5);
+}
+
+    .slide.active {
+        opacity: 1; /* Hiển thị slide đang hoạt động */
+        z-index: 5;
+    }
+
+.banner-content {
+    z-index: 10;
+}
+
+.banner-title {
+    font-size: 4vw;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 4px; /* Tăng khoảng cách chữ cho tiêu đề nổi bật */
+    font-family: serif;
+    text-shadow: 0 0 15px rgba(212, 163, 115, 0.7); /* Hiệu ứng sáng mờ */
+}
+
+.banner-desc {
+    font-size: 18px;
+    color: #ccc;
+    max-width: 700px;
+    margin-bottom: 40px;
+}
+
+
+
+
+.cta-button {
+    background-color: #d4a373;
+    color: #000;
+    padding: 15px 40px; /* Nút lớn hơn */
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    display: inline-block;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+    .cta-button:hover {
+        background-color: #fff;
+        transform: translateY(-3px); /* Nhảy nhẹ khi hover */
+    }
+
+/* Nút Điều hướng Slider */
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: 2px solid #fff; /* Viền trắng */
+    padding: 15px 20px;
+    cursor: pointer;
+    font-size: 24px;
+    z-index: 15;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+    border-radius: 50%;
+}
+
+    .slider-nav:hover {
+        background: #d4a373; /* Nền vàng khi hover */
+        color: #000;
+        border-color: #d4a373;
+    }
+
+.prev {
+    left: 30px;
+}
+
+.next {
+    right: 30px;
+}
+
+
+
+.intro-bar {
+    background-color: #c49a6c; /* nâu cà phê */
+    padding: 60px 0; /* cao hơn để trông sang */
+    color: white;
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.container-intro {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 40px;
+}
+
+.intro-item img {
+    width: 90px; /* logo lớn hơn */
+    height: auto;
+    margin-bottom: 20px;
+    filter: brightness(0) invert(1); /* nếu logo tối thì làm sáng */
+}
+
+.intro-item h3 {
+    font-size: 26px; /* chữ to hơn */
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.intro-item p {
+    font-size: 17px; /* mô tả to hơn chút */
+    line-height: 1.7;
+    color: #fdf5e6; /* trắng ngà nhẹ, mềm mắt hơn */
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+
+
+
+
+
+
